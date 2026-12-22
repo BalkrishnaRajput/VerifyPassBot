@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agree to Rules</title>
+  <script src="https://telegram.org"></script>
+  <style>
+    body {
+      background-color: #1e1f22; color: #dbdee1; font-family: sans-serif;
+      padding: 20px; display: flex; flex-direction: column; justify-content: space-between; height: 90vh;
+    }
+    .card { background: #2b2d31; padding: 16px; border-radius: 8px; }
+    h2 { color: #ffffff; margin-top: 0; }
+    ol { padding-left: 20px; line-height: 1.6; }
+    .agree-box {
+      background: #1e1f22; padding: 12px; border-radius: 6px; margin-top: 16px;
+      display: flex; align-items: center; gap: 10px; cursor: pointer;
+    }
+    input[type="checkbox"] { width: 20px; height: 20px; accent-color: #248046; }
+    button {
+      background: #4e5058; color: #949ba4; border: none; padding: 12px 24px;
+      border-radius: 4px; font-size: 16px; font-weight: bold; width: 100%; cursor: not-allowed;
+    }
+    button.active { background: #248046; color: #ffffff; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Agree to rules</h2>
+    <p style="color:#949ba4; font-size:14px;">You'll need to complete the required steps below.</p>
+    <ol>
+      <li>Treat everyone with respect. No hate speech.</li>
+      <li>No spam or self-promotion without permission.</li>
+      <li>No age-restricted or NSFW content.</li>
+      <li>Contact admins if you see rule violations.</li>
+    </ol>
+    <label class="agree-box">
+      <input type="checkbox" id="check" onchange="toggleBtn()">
+      <span>I have read and agree to the rules</span>
+    </label>
+  </div>
+
+  <button id="submitBtn" disabled onclick="submitForm()">Submit</button>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+
+    function toggleBtn() {
+      const checked = document.getElementById('check').checked;
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = !checked;
+      btn.classList.toggle('active', checked);
+    }
+
+    function submitForm() {
+      tg.sendData("rules_accepted");
+      tg.close();
+    }
+  </script>
+</body>
+</html>
