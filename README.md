@@ -1,4 +1,4 @@
-# Telegram Rule Verification Bot (Discord-Style)
+# Telegram Rule Verification Bot (Discord-Style) **
 
 A lightweight Telegram bot that mutes new group members on join and requires them to accept group rules via a Telegram Mini App pop-up before unmuting.
 
